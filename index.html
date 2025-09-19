@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic 3D Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    <svg style="display:none;">
+        <defs>
+            <filter id="glitch-filter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.01 0.4" numOctaves="1" result="warp" />
+                <feDisplacementMap in="SourceGraphic" in2="warp" scale="50" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="background-orbs"></div>
+
+    <header>
+        <a href="#" class="logo">FUTUR3</a>
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#showcase">Showcase</a></li>
+                <li><a href="#character">Model</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger-icon">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+
+    <div class="mobile-nav">
+        <a href="#hero">Home</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#character">Model</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero" data-bg="#1a0033" data-bg-2="#120033" data-bg-3="#0a001a">
+            <div id="particles-js"></div>
+            <div class="hero-content">
+                <h1>Welcome to the Future</h1>
+                <p>Explore the 3D Character & Game Showcase</p>
+                <a href="#showcase" class="cta-button">Scroll Down</a>
+            </div>
+        </section>
+
+        <div class="section-separator">
+            <svg class="blob-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <path id="blob-path-1" d="M0,50 C250,100 750,0 1000,50 L1000,100 L0,100 Z"></path>
+            </svg>
+        </div>
+
+        <!-- Showcase Section -->
+        <section id="showcase" data-bg="#001b33" data-bg-2="#00264d" data-bg-3="#00131f">
+            <h2>Character Showcase</h2>
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="robot">Robots</button>
+                <button class="filter-btn" data-filter="human">Humans</button>
+                <button class="filter-btn" data-filter="alien">Aliens</button>
+            </div>
+            <div class="showcase-grid">
+                <!-- Cards will be injected here by JS or hardcoded -->
+            </div>
+        </section>
+
+        <div class="section-separator">
+            <svg class="blob-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <path id="blob-path-2" d="M0,50 C250,0 750,100 1000,50 L1000,100 L0,100 Z"></path>
+            </svg>
+        </div>
+
+        <!-- 3D Model Section -->
+        <section id="character">
+            <h2>Interactive 3D Model</h2>
+            <div id="threejs-container"></div>
+        </section>
+
+        <div class="section-separator">
+            <svg class="blob-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <path id="blob-path-3" d="M0,50 C250,100 750,0 1000,50 L1000,100 L0,100 Z"></path>
+            </svg>
+        </div>
+        <section id="about" data-bg="#001a1a" data-bg-2="#003333" data-bg-3="#001a26">
+            <h2>About The Project</h2>
+            <div class="timeline-container">
+                <div class="timeline-bar"></div>
+                <div class="timeline-event">
+                    <div class="timeline-date">1 Month Ago</div>
+                    <div class="timeline-content">
+                        <h3>Concept & Ideation</h3>
+                        <p>Initial brainstorming and conceptualization of the futuristic showcase. Defining the core aesthetic and technical stack.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-date">3 Weeks Ago</div>
+                    <div class="timeline-content">
+                        <h3>Core Development</h3>
+                        <p>Implementation of the Three.js scene, custom cursor, and foundational GSAP animations.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-date">Last Week</div>
+                    <div class="timeline-content">
+                        <h3>Advanced Animations</h3>
+                        <p>Adding scroll-triggered effects, card animations, and refining the overall user experience with polished interactions.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-date">This Week</div>
+                    <div class="timeline-content">
+                        <h3>Launch & Future</h3>
+                        <p>Public launch of the showcase and planning for future feature additions and content updates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator">
+            <svg class="blob-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <path id="blob-path-4" d="M0,50 C250,0 750,100 1000,50 L1000,100 L0,100 Z"></path>
+            </svg>
+        </div>
+
+        <section id="contact" data-bg="#33001a" data-bg-2="#4d0026" data-bg-3="#1a0010">
+            <h2>Join the Waitlist</h2>
+            <div class="hologram-panel">
+                <div class="hologram-content">
+                    <p>Sign up to get notified about future drops and exclusive content.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="cta-button">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal-container">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-image">
+                    <img src="" alt="Character Image">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-name">Character Name</h2>
+                    <p id="modal-description">Character description goes here.</p>
+                    <div id="modal-stats">
+                        <!-- Stats will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 FUTUR3. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">ArtStation</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+    <script src="particles-config.js" defer></script>
+</body>
+</html>
